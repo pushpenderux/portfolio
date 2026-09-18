@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, Menu, UserRound, X } from "lucide-react";
+import { resumeUrl } from "@/lib/portfolio";
 
-const resumeUrl = "https://drive.google.com/file/d/1__8G6ZHDYltuZUdplqrhPwu8yfFoEAL1/view";
 const workUrl = "https://drive.google.com/drive/folders/17VkyuCkfRlNZqIZYW_hqgQ0ZmpEbH2tu";
 
 export function PortfolioHeader() {
