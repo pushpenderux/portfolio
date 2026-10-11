@@ -100,7 +100,6 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const projectUrl = isExternal ? project.externalUrl : `/work/${project.slug}`;
   const projectImage = "image" in project ? project.image : undefined;
   const imageOnRight = project.number === "02";
-  const linkLabel = project.number === "02" ? "View AI projects" : project.number === "03" ? "Learn more" : "View case study";
   const cardClassName = `project-card project-card--${project.tone}${imageOnRight ? " project-card--image-right" : ""}`;
   const cardContent = (
     <>
@@ -113,7 +112,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        {project.number !== "01" && <span className="project-card__link">{linkLabel}</span>}
+        <span className="project-card__link">View case study</span>
       </div>
     </>
   );
