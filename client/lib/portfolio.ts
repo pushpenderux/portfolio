@@ -43,7 +43,7 @@ export const projects = [
     tone: "lavender",
     feature: "A clearer conversation flow",
     visual: "cosmic-transformation",
-    externalUrl: "https://tonyshh3.github.io/cosmictech-case-study/",
+    externalUrl: "https://pushpenderux.github.io/cosmictech-case-study/",
     detail: "A UX case study focused on transforming a design-led chat experience into a clearer, more user-centered product.",
     outcome: "Task success increased from 42% to 89% through clearer navigation and interaction patterns.",
   },
