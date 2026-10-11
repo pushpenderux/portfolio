@@ -192,12 +192,12 @@
   .art-button { display: inline-flex; align-items: center; gap: 4px; background: var(--ink); color: white; border-radius: 4px; padding: 6px 8px; margin-top: 17px; font-size: 8px; font-weight: 700; }
   .art-stamp { position: absolute; right: 8%; bottom: 5%; color: rgba(18,26,51,.22); font-family: "Space Grotesk", sans-serif; font-size: 67px; font-weight: 700; letter-spacing: -.1em; line-height: 1; }
   .project-card__body { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 34px clamp(28px, 5vw, 62px) 38px; }
-  .project-card__client { color: var(--blue); font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; margin: 34px 0 10px; }
+  .project-card__client { color: var(--blue); font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; margin: 18px 0 8px; }
   .project-card h3 { max-width: 450px; color: var(--ink); font-size: clamp(28px, 3vw, 40px); line-height: .98; letter-spacing: -.07em; margin: 0 0 17px; }
   .project-card__body > p:not(.project-card__client) { max-width: 500px; color: var(--muted-text); font-size: 15px; line-height: 1.65; margin: 0; }
-  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
   .tag-row span { border: 1px solid rgba(16,17,20,.13); border-radius: 999px; color: var(--muted-text); background: rgba(255,255,255,.4); padding: 6px 9px; font-size: 10px; font-weight: 650; }
-  .project-card__link { display: inline-block; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .01em; margin-top: 24px; }
+  .project-card__link { display: inline-block; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .01em; margin-top: 16px; }
 
   .about-section { display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(45px, 8vw, 115px); align-items: center; padding: 115px 0 135px; }
   .about__visual { min-height: 500px; display: grid; place-items: center; border-radius: 18px; background: var(--blue); position: relative; overflow: hidden; }
