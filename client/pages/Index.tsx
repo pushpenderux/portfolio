@@ -113,7 +113,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        <span className="project-card__link">{linkLabel}</span>
+        {project.number !== "01" && <span className="project-card__link">{linkLabel}</span>}
       </div>
     </>
   );
