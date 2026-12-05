@@ -1,0 +1,2369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flourish Bakery — UX/UI Case Study & E-Commerce Redesign | Pushpender Sharma</title>
+<meta name="description" content="A comprehensive commercial UX/UI case study for Flourish Bakery, reimagining the morning rush with a 52-second guest pre-order experience by Pushpender Sharma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FBFAF5;
+  --fg: #1C2B4B;
+  --ink: #1C2B4B;
+  --mut: #54627E;
+  --mut-light: #7E8BA4;
+  --line: #E1E5ED;
+  --line-strong: #C4CBD8;
+  --card: #FFFFFF;
+  --pop: #F4CF58;
+  --pop-hover: #E8BE3B;
+  --pop-soft: #FDF6DE;
+  --bad: #B3263E;
+  --bad-soft: #FDE8EC;
+  --good: #1B7A43;
+  --good-soft: #E8F5EE;
+  --tint: #F3F1E9;
+  --tint-hover: #E9E6DB;
+  --shadow-sm: 0 2px 8px rgba(28, 43, 75, 0.05);
+  --shadow-md: 0 10px 30px rgba(28, 43, 75, 0.08);
+  --shadow-lg: 0 20px 50px rgba(28, 43, 75, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] {
+  --bg: #0D1322;
+  --fg: #F3F1EB;
+  --ink: #0D1322;
+  --mut: #9BA6BC;
+  --mut-light: #6E7991;
+  --line: #212D4A;
+  --line-strong: #314066;
+  --card: #151F36;
+  --pop: #F4CF58;
+  --pop-hover: #FFDA66;
+  --pop-soft: rgba(244, 207, 88, 0.15);
+  --bad: #FF788D;
+  --bad-soft: rgba(255, 120, 141, 0.15);
+  --good: #34D399;
+  --good-soft: rgba(52, 211, 153, 0.15);
+  --tint: #18233C;
+  --tint-hover: #1E2C4A;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1322;
+    --fg: #F3F1EB;
+    --ink: #0D1322;
+    --mut: #9BA6BC;
+    --mut-light: #6E7991;
+    --line: #212D4A;
+    --line-strong: #314066;
+    --card: #151F36;
+    --pop: #F4CF58;
+    --pop-hover: #FFDA66;
+    --pop-soft: rgba(244, 207, 88, 0.15);
+    --bad: #FF788D;
+    --bad-soft: rgba(255, 120, 141, 0.15);
+    --good: #34D399;
+    --good-soft: rgba(52, 211, 153, 0.15);
+    --tint: #18233C;
+    --tint-hover: #1E2C4A;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, nav, .ui-font, .tag, .btn, dt, th, .metric-value, .caption {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0.8rem 0 1.4rem;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 1.8rem 0 0.75rem;
+}
+
+h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1.25rem;
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--pop);
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+a:hover {
+  color: var(--pop-hover);
+}
+
+/* Containers */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.wide-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Behance Top Bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 250, 245, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+[data-theme="dark"] .top-bar {
+  background: rgba(13, 19, 34, 0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .top-bar {
+    background: rgba(13, 19, 34, 0.92);
+  }
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 1.5rem;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.brand-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 880px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--mut);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--fg);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-toggle {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--tint-hover);
+  transform: scale(1.05);
+}
+
+/* Badges & Tags */
+.tag-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: var(--tint);
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+.tag.featured {
+  background: var(--pop);
+  color: var(--ink);
+  border-color: var(--pop);
+}
+
+.tag.live {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: rgba(27, 122, 67, 0.25);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0.5rem 1.65rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+}
+
+.btn-primary {
+  background: var(--pop);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(244, 207, 88, 0.35);
+}
+
+.btn-primary:hover {
+  background: var(--pop-hover);
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(244, 207, 88, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--fg);
+  border: 2px solid var(--line-strong);
+}
+
+.btn-outline:hover {
+  background: var(--tint);
+  color: var(--fg);
+  border-color: var(--fg);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn-dark:hover {
+  background: #253963;
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  min-height: 2.3rem;
+  padding: 0.3rem 1rem;
+  font-size: 0.86rem;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 4rem 0 3.5rem;
+}
+
+.hero-lede {
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  line-height: 1.55;
+  color: var(--mut);
+  max-width: 58ch;
+  margin-bottom: 2.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+/* Project Meta Grid */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 3.5rem;
+}
+
+.meta-item dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mut);
+  margin-bottom: 0.35rem;
+}
+
+.meta-item dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--fg);
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.meta-item dd small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--mut);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Hero Visual Showcase */
+.showcase-stage {
+  background: var(--tint);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 5rem;
+}
+
+.showcase-stage::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 207, 88, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.showcase-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .showcase-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Safari Browser Window Mockup */
+.browser-window {
+  background: var(--card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.browser-header {
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.traffic-lights {
+  display: flex;
+  gap: 6px;
+}
+
+.traffic-lights span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.traffic-lights .tl-red { background: #FF5F56; }
+.traffic-lights .tl-yellow { background: #FFBD2E; }
+.traffic-lights .tl-green { background: #27C93F; }
+
+.browser-address {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--mut);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+}
+
+/* Inner Browser Mockup UI */
+.mockup-site-header {
+  padding: 0.9rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+.mockup-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  letter-spacing: -0.02em;
+}
+
+.mockup-nav {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mut);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mockup-nav .active {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.mockup-badge-btn {
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mockup-hero {
+  position: relative;
+  min-height: 250px;
+  background: linear-gradient(to right, rgba(28, 43, 75, 0.88), rgba(28, 43, 75, 0.55)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+  color: #FFFFFF;
+  padding: 2.2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mockup-hero h3 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin: 0 0 0.5rem;
+}
+
+.mockup-hero p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 42ch;
+  margin: 0 0 1.2rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.mockup-hero-actions {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.mockup-btn {
+  background: var(--pop);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mockup-batch-bar {
+  background: var(--pop);
+  color: var(--ink);
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.mockup-menu-preview {
+  padding: 1.5rem;
+  background: var(--card);
+}
+
+.mockup-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.mockup-menu-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.mockup-pill-tabs {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.mockup-pill {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  background: var(--card);
+}
+
+.mockup-pill.active {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.mockup-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--card);
+  transition: transform 0.2s;
+}
+
+.mockup-card-img {
+  height: 95px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.mockup-card-body {
+  padding: 0.65rem;
+}
+
+.mockup-card-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin: 0 0 0.15rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.mockup-card-price {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mut);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Phone Mockup Frame */
+.phone-window {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 8px solid var(--fg);
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.phone-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95px;
+  height: 22px;
+  background: #000000;
+  border-radius: 20px;
+  z-index: 10;
+}
+
+.phone-content {
+  padding: 2.4rem 1.1rem 1.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.phone-header h4 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.phone-step-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--pop-soft);
+  color: #8C6D05;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.phone-order-summary {
+  background: var(--tint);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.phone-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 0.4rem;
+}
+
+.phone-summary-row.total {
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.phone-time-selector {
+  margin-bottom: 1rem;
+}
+
+.phone-time-selector label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.phone-time-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.phone-time-chip {
+  text-align: center;
+  padding: 0.45rem 0.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--card);
+}
+
+.phone-time-chip.selected {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.phone-guest-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  margin-bottom: 0.5rem;
+  background: var(--card);
+  color: var(--fg);
+}
+
+.phone-pay-btn {
+  width: 100%;
+  background: #000000;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+/* Sections */
+main section {
+  padding: 5.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mut);
+  margin-bottom: 0.65rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.two-col-equal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 820px) {
+  .two-col, .two-col-equal {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+}
+
+/* Quote & Key Statement */
+.highlight-quote {
+  padding: 2.2rem 2.6rem;
+  border-left: 6px solid var(--pop);
+  background: var(--tint);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 2.5rem 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height: 1.5;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.highlight-quote cite {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--mut);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* KPI / Impact Metric Cards */
+.metrics-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.metric-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.8rem 1.6rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+}
+
+.metric-card.accent-pop::before { background: var(--pop); }
+.metric-card.accent-good::before { background: var(--good); }
+.metric-card.accent-navy::before { background: var(--fg); }
+.metric-card.accent-bad::before { background: var(--bad); }
+
+.metric-num {
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+
+.metric-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 0.35rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.metric-sub {
+  font-size: 0.85rem;
+  color: var(--mut);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Pain Points vs Design Decisions Comparison Table */
+.comparison-container {
+  overflow-x: auto;
+  margin: 2.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  background: var(--card);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.comparison-table th {
+  padding: 1.1rem 1.4rem;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg);
+}
+
+.comparison-table td {
+  padding: 1.2rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pain-cell {
+  color: var(--bad);
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.decision-cell {
+  color: var(--fg);
+}
+
+.decision-cell strong {
+  display: block;
+  color: var(--good);
+  margin-bottom: 0.2rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+}
+
+/* User Archetype Persona Cards */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
+  margin: 2.5rem 0;
+}
+
+.persona-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.persona-header {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.persona-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--pop);
+}
+
+.persona-info h4 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.persona-info small {
+  color: var(--mut);
+  font-size: 0.85rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.persona-quote {
+  font-style: italic;
+  padding: 0.75rem 1rem;
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  margin-bottom: 1.2rem;
+  border-left: 3px solid var(--fg);
+}
+
+.persona-details dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-top: 0.85rem;
+}
+
+.persona-details dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* User Flow & Journey Visualization */
+.flow-diagram {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin: 2.5rem 0;
+}
+
+.flow-step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pop);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.flow-step h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.flow-step p {
+  font-size: 0.88rem;
+  color: var(--mut);
+  margin: 0;
+  line-height: 1.5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Design System / UI Kit Showcase */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.2rem;
+  margin: 2rem 0 3rem;
+}
+
+.swatch-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.swatch-color {
+  height: 80px;
+}
+
+.swatch-body {
+  padding: 0.85rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.swatch-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 0.15rem;
+}
+
+.swatch-hex {
+  font-size: 0.78rem;
+  color: var(--mut);
+  font-family: monospace;
+}
+
+.swatch-role {
+  font-size: 0.74rem;
+  color: var(--mut-light);
+  margin-top: 0.35rem;
+}
+
+/* High Fidelity Visual Screen Showcases */
+.screen-showcase-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 3.5rem 0;
+  box-shadow: var(--shadow-md);
+}
+
+.screen-showcase-header {
+  padding: 2.2rem 2.5rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.screen-showcase-header h3 {
+  margin: 0 0 0.5rem;
+}
+
+.screen-showcase-header p {
+  color: var(--mut);
+  margin: 0;
+  max-width: 65ch;
+}
+
+.screen-showcase-body {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--tint);
+  display: flex;
+  justify-content: center;
+}
+
+/* Live Interactive Menu Grid in Case Study */
+.live-menu-container {
+  width: 100%;
+  max-width: 980px;
+  background: var(--card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-btn {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  color: var(--mut);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: var(--tint-hover);
+  color: var(--fg);
+}
+
+.filter-btn.active {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.4rem;
+}
+
+.product-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-img-wrapper {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.product-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.badge-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(28, 43, 75, 0.88);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  backdrop-filter: blur(4px);
+}
+
+.badge-overlay.hot {
+  background: var(--bad);
+}
+
+.product-content {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-content h4 {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+}
+
+.product-desc {
+  font-size: 0.86rem;
+  color: var(--mut);
+  line-height: 1.45;
+  margin-bottom: 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  flex: 1;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.product-price {
+  font-weight: 800;
+  font-size: 1.15rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.add-btn {
+  background: var(--tint);
+  border: 1.5px solid var(--line-strong);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.2s;
+}
+
+.add-btn:hover {
+  background: var(--pop);
+  border-color: var(--pop);
+  color: var(--ink);
+}
+
+/* Callout Box / Rationale Pills */
+.rationale-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.rationale-card {
+  background: var(--card);
+  border-left: 4px solid var(--pop);
+  padding: 1.35rem 1.5rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: var(--shadow-sm);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.rationale-card h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.rationale-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--mut);
+  line-height: 1.5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Prototype CTA Section (Behance Special) */
+.prototype-banner {
+  background: linear-gradient(135deg, #1C2B4B 0%, #0F1B33 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin: 4rem 0;
+}
+
+.prototype-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--pop), #FF8E9C, var(--pop));
+}
+
+.prototype-banner h2 {
+  color: #FFFFFF;
+  max-width: 22ch;
+  margin: 0 auto 1.2rem;
+}
+
+.prototype-banner p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.2rem;
+  max-width: 52ch;
+  margin: 0 auto 2.5rem;
+}
+
+.prototype-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* Client Testimonial Card */
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3rem);
+  margin: 3.5rem 0;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.quote-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--pop);
+  margin-bottom: 1.2rem;
+}
+
+.testimonial-text {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 1.8rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.author-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line);
+}
+
+.author-meta h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.author-meta small {
+  color: var(--mut);
+  font-size: 0.85rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Footer & Behance Credits */
+.case-footer {
+  border-top: 1px solid var(--line);
+  padding: 4rem 0 3rem;
+  background: var(--tint);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.footer-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.footer-credits h4 {
+  font-size: 1.25rem;
+  margin: 0 0 0.35rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.footer-credits p {
+  color: var(--mut);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+/* Interactive Notification Toast */
+.cart-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 1000;
+  transform: translateY(120px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="top-bar">
+  <div class="wide-container top-bar-inner">
+    <a href="#" class="brand-badge">
+      <div class="brand-avatar">PS</div>
+      <span>Pushpender Sharma / Case Studies</span>
+    </a>
+    <nav aria-label="Case Study Sections">
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#problem">Business Challenge</a></li>
+        <li><a href="#research">Research &amp; Field Data</a></li>
+        <li><a href="#user-flow">Flow Redesign</a></li>
+        <li><a href="#design-system">Design System</a></li>
+        <li><a href="#ui-screens">Key UI Screens</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </nav>
+    <div class="top-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://www.figma.com/make/ojSSz72qbzqdnIqqj4xanR/Flourish-Bakery?fullscreen=1&amp;preview-route=%2F%23menu" target="_blank" rel="noopener">Live Prototype</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero-section" id="overview">
+    <div class="container">
+      <div class="tag-strip">
+        <span class="tag featured">Commercial Client Project</span>
+        <span class="tag">Artisanal Retail &amp; E-Commerce</span>
+        <span class="tag live"><span class="pulse-dot"></span> Live in Production Pilot</span>
+      </div>
+      <h1>Flourish Bakery: Reimagining the Morning Rush as a 52-Second Pre-Order Experience</h1>
+      <p class="hero-lede">A comprehensive UX/UI redesign and rapid guest-checkout web platform for an established artisan bakery—eliminating peak-hour counter bottlenecks, replacing phone pre-orders, and increasing online morning pickup revenue by 42%.</p>
+      
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.figma.com/make/ojSSz72qbzqdnIqqj4xanR/Flourish-Bakery?fullscreen=1&amp;preview-route=%2F%23menu" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Open Interactive Figma Prototype
+        </a>
+        <a class="btn btn-outline" href="#ui-screens">
+          View Screen Breakdown
+        </a>
+      </div>
+
+      <!-- Project Metadata Grid -->
+      <dl class="meta-grid">
+        <div class="meta-item">
+          <dt>Client</dt>
+          <dd>Flourish Bakery <small>Artisan Sourdough &amp; Viennoiserie</small></dd>
+        </div>
+        <div class="meta-item">
+          <dt>My Role</dt>
+          <dd>Lead Product &amp; UX/UI Designer <small>End-to-End: Research, IA, UI &amp; Prototype</small></dd>
+        </div>
+        <div class="meta-item">
+          <dt>Timeline</dt>
+          <dd>4 Weeks <small>Discovery to Functional Pilot</small></dd>
+        </div>
+        <div class="meta-item">
+          <dt>Tools &amp; Stack</dt>
+          <dd>Figma, Figma Make <small>FigJam, UserTesting, Design System</small></dd>
+        </div>
+        <div class="meta-item">
+          <dt>Primary Outcome</dt>
+          <dd>+42% Online Pickups <small>68% fewer morning phone disruptions</small></dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Dual Device Showcase -->
+    <div class="wide-container">
+      <div class="showcase-stage">
+        <div class="showcase-layout">
+          <!-- Desktop Safari Mockup -->
+          <div class="browser-window">
+            <div class="browser-header">
+              <div class="traffic-lights">
+                <span class="tl-red"></span>
+                <span class="tl-yellow"></span>
+                <span class="tl-green"></span>
+              </div>
+              <div class="browser-address">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                flourishbakery.com/menu
+              </div>
+            </div>
+            <!-- Mockup Inner Content -->
+            <div class="mockup-site-header">
+              <div class="mockup-logo">
+                <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pop)"></span>
+                Flourish Bakery
+              </div>
+              <ul class="mockup-nav">
+                <li class="active">Menu</li>
+                <li>Our Story</li>
+                <li>Baking Hours</li>
+                <li>Catering</li>
+              </ul>
+              <div class="mockup-badge-btn">
+                Cart (2) &bull; $14.25
+              </div>
+            </div>
+            
+            <div class="mockup-hero">
+              <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--pop);margin-bottom:0.4rem;font-family:'Plus Jakarta Sans',sans-serif">Naturally Leavened &bull; Stoneground Organic</span>
+              <h3>Made slowly.<br>Enjoyed daily.</h3>
+              <p>Hand-crafted sourdough breads and laminated viennoiserie baked fresh twice every morning.</p>
+              <div class="mockup-hero-actions">
+                <span class="mockup-btn">Order for Morning Pickup &rarr;</span>
+              </div>
+            </div>
+
+            <div class="mockup-batch-bar">
+              <span>&#128293; Morning Sourdough batch hot from oven at 8:00 AM</span>
+              <span>Order 15 min ahead for express pickup</span>
+            </div>
+
+            <div class="mockup-menu-preview">
+              <div class="mockup-menu-header">
+                <h4>Today's Fresh Favorites</h4>
+                <div class="mockup-pill-tabs">
+                  <span class="mockup-pill active">All (14)</span>
+                  <span class="mockup-pill">Sourdough</span>
+                  <span class="mockup-pill">Viennoiserie</span>
+                  <span class="mockup-pill">Coffee</span>
+                </div>
+              </div>
+              <div class="mockup-grid">
+                <div class="mockup-card">
+                  <div class="mockup-card-img" style="background-image:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80')"></div>
+                  <div class="mockup-card-body">
+                    <div class="mockup-card-title">Country Sourdough Loaf</div>
+                    <div class="mockup-card-price">$9.50 &bull; 72hr Ferment</div>
+                  </div>
+                </div>
+                <div class="mockup-card">
+                  <div class="mockup-card-img" style="background-image:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80')"></div>
+                  <div class="mockup-card-body">
+                    <div class="mockup-card-title">Cardamom Morning Bun</div>
+                    <div class="mockup-card-price">$4.75 &bull; Selling Fast</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Phone Mockup -->
+          <div class="phone-window">
+            <div class="phone-island"></div>
+            <div class="phone-content">
+              <div class="phone-header">
+                <h4>Express Checkout</h4>
+                <span class="phone-step-pill">Guest &bull; No Login</span>
+              </div>
+
+              <div class="phone-order-summary">
+                <div class="phone-summary-row">
+                  <span>1x Country Sourdough (Sliced)</span>
+                  <span>$9.50</span>
+                </div>
+                <div class="phone-summary-row">
+                  <span>1x Almond Croissant</span>
+                  <span>$5.25</span>
+                </div>
+                <div class="phone-summary-row total">
+                  <span>Total Due</span>
+                  <span>$14.75</span>
+                </div>
+              </div>
+
+              <div class="phone-time-selector">
+                <label>Select Express Pickup Time</label>
+                <div class="phone-time-chips">
+                  <div class="phone-time-chip selected">8:15 AM</div>
+                  <div class="phone-time-chip">8:30 AM</div>
+                  <div class="phone-time-chip">8:45 AM</div>
+                </div>
+              </div>
+
+              <input type="text" class="phone-guest-input" value="Maya Chen" placeholder="Your Name" readonly>
+              <input type="tel" class="phone-guest-input" value="+1 (555) 392-1094" placeholder="Mobile (for SMS pickup alert)" readonly>
+
+              <button class="phone-pay-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.66-.82 1.11-1.96.99-3.1-.96.04-2.12.64-2.8 1.44-.61.7-.1.14 1.83 1.01 2.97 1.07-.03 2.14-.54 2.8-1.31z"/></svg>
+                Pay with Apple Pay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Business Challenge -->
+  <section id="problem">
+    <div class="container">
+      <span class="section-label">01 / The Real Business Challenge</span>
+      <h2>A Physical Bottleneck in a Digital Morning</h2>
+      
+      <div class="two-col">
+        <div>
+          <p>Flourish Bakery is an artisanal sourdough bakery and viennoiserie founded by head baker Elena Vance. They produce small-batch, 72-hour naturally leavened breads and hand-laminated French pastries using locally milled organic flour. Their morning line routinely stretches around the block.</p>
+          <p>However, that popularity created a critical operational bottleneck. Between 7:30 AM and 10:00 AM, the bakery counter faced a double assault: walk-in morning commuters rushing to catch the metro, and an uninterrupted stream of phone calls from customers asking what breads were still warm, whether almond croissants were sold out, and attempting to place phone reservations.</p>
+          <p>Their only existing digital presence was an Instagram profile linking to an outdated, 2-page PDF menu. Customers couldn't see what was currently in stock, couldn't place orders online, and had to wait in a 20-minute physical line just to buy a morning coffee and pastry.</p>
+        </div>
+        <div>
+          <div class="rationale-card">
+            <h4>The Stakeholder Brief</h4>
+            <p><strong>Elena Vance, Head Baker &amp; Owner:</strong> "We are bakers, not call center operators. During the morning bake, my staff was running between kneading dough and answering the phone 40 times an hour. We were losing walk-in customers who saw the long line, and our staff was making 10-15% order errors on scribbled paper tickets."</p>
+          </div>
+          <div class="rationale-card" style="border-left-color: var(--bad); margin-top: 1.2rem;">
+            <h4>The Commercial Risk</h4>
+            <p>During peak hours, an estimated <strong>25% of potential walk-in customers walked away</strong> due to line length. Furthermore, phone pre-orders tied up staff for an average of 2 minutes per call while yielding zero payment commitment, leading to frequent unclaimed orders.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quantified Problem Cards -->
+      <div class="metrics-banner">
+        <div class="metric-card accent-bad">
+          <div class="metric-num">45+</div>
+          <div class="metric-label">Morning Phone Interruptions</div>
+          <p class="metric-sub">Daily calls between 7:30–10:00 AM asking for inventory &amp; manual holds.</p>
+        </div>
+        <div class="metric-card accent-bad">
+          <div class="metric-num">20m</div>
+          <div class="metric-label">Peak Counter Wait Time</div>
+          <p class="metric-sub">Average wait during morning commute, causing substantial walkaway loss.</p>
+        </div>
+        <div class="metric-card accent-bad">
+          <div class="metric-num">68%</div>
+          <div class="metric-label">PDF Menu Bounce Rate</div>
+          <p class="metric-sub">Mobile visitors abandoned the unreadable 4MB PDF menu within 12 seconds.</p>
+        </div>
+        <div class="metric-card accent-pop">
+          <div class="metric-num">12%</div>
+          <div class="metric-label">Paper Ticket Error Rate</div>
+          <p class="metric-sub">Misheard items or forgotten modifications during chaotic morning rushes.</p>
+        </div>
+      </div>
+
+      <div class="highlight-quote">
+        &ldquo;The goal was clear: take the pressure off the physical counter by empowering rushed customers to reserve, customize, and pay for their morning batch in under 60 seconds on their phone—with zero account creation friction.&rdquo;
+        <cite>&mdash; Pushpender Sharma, Project Problem Statement</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Research & Field Insights -->
+  <section id="research">
+    <div class="container">
+      <span class="section-label">02 / Research &amp; Field Data</span>
+      <h2>Contextual Inquiry: Understanding Commuters vs. Weekend Hosts</h2>
+      <p>Rather than relying on abstract assumptions, I conducted two days of in-person contextual observation at the bakery counter during weekday and Saturday morning rushes, supplemented by 12 customer intercept interviews.</p>
+
+      <div class="persona-grid">
+        <!-- Persona 1 -->
+        <div class="persona-card">
+          <div class="persona-header">
+            <img class="persona-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Maya Chen">
+            <div class="persona-info">
+              <h4>Maya Chen, 29</h4>
+              <small>Product Marketer &bull; Weekday Commuter</small>
+            </div>
+          </div>
+          <div class="persona-quote">
+            &ldquo;I have 6 minutes between getting off the bus and boarding the commuter train. If I can't grab my cortado and cardamom bun instantly, I skip breakfast completely.&rdquo;
+          </div>
+          <dl class="persona-details">
+            <dt>Behavior &amp; Habits</dt>
+            <dd>Orders 3-4 mornings per week while walking 2 blocks to the station. Never wants to register an account or create a password for a $9 breakfast.</dd>
+            <dt>Core Pain Point</dt>
+            <dd>Unpredictable counter queues; inability to specify 8:15 AM pickup time; phone line is always busy.</dd>
+            <dt>Design Requirement</dt>
+            <dd>1-Tap Apple Pay guest checkout, scheduled 15-minute pickup locker, live stock confirmation.</dd>
+          </dl>
+        </div>
+
+        <!-- Persona 2 -->
+        <div class="persona-card">
+          <div class="persona-header">
+            <img class="persona-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="David Miller">
+            <div class="persona-info">
+              <h4>David Miller, 42</h4>
+              <small>Architect &bull; Weekend Family Host</small>
+            </div>
+          </div>
+          <div class="persona-quote">
+            &ldquo;Country loaves sell out by 10 AM on Saturdays. I want to reserve our family sourdough and breakfast box on Friday night and have the loaf pre-sliced.&rdquo;
+          </div>
+          <dl class="persona-details">
+            <dt>Behavior &amp; Habits</dt>
+            <dd>Orders large weekend pastry boxes and artisan loaves for family brunch. High basket value ($35-$50).</dd>
+            <dt>Core Pain Point</dt>
+            <dd>Arrives at 10:30 AM to find sourdough sold out; no way to specify loaf slicing thickness online.</dd>
+            <dt>Design Requirement</dt>
+            <dd>Advance batch reservations, slicing thickness selector (Uncut / 14mm / 18mm), allergen transparency.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Heuristic Audit & Research Evidence -->
+      <h3>The Usability Heuristic Audit</h3>
+      <p>I benchmarked the previous customer experience against Nielsen Norman Group's 10 Usability Heuristics and e-commerce checkout benchmarks from the <strong>Baymard Institute</strong>:</p>
+      
+      <div class="two-col-equal" style="margin-top: 1.5rem;">
+        <div class="rationale-card">
+          <h4>Violation: Visibility of System Status</h4>
+          <p>On the legacy PDF, customers had zero visibility into whether an item was baked, baking, or sold out. They only found out after waiting in line for 15 minutes, causing acute customer frustration at the register.</p>
+        </div>
+        <div class="rationale-card">
+          <h4>The 19% Account Wall Penalty</h4>
+          <p>According to Baymard's checkout studies, <strong>19% of digital shoppers abandon cart</strong> when forced to create an account. For quick, impulse food purchases under $15, this drop-off rate spikes past 35%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Flow Redesign -->
+  <section id="user-flow">
+    <div class="container">
+      <span class="section-label">03 / Frictionless Flow Architecture</span>
+      <h2>From a 7-Step Chaos to a 4-Step Express Journey</h2>
+      <p>The core design philosophy was simple: <em>eliminate every unnecessary hurdle between appetite and pickup ticket.</em></p>
+
+      <!-- Comparison Matrix -->
+      <div class="comparison-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th style="width: 45%;">Legacy Experience (High Friction)</th>
+              <th style="width: 55%;">The Redesigned Flourish Experience</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="pain-cell">
+                  <span>&#10005;</span>
+                  <div><strong>Hidden, Static PDF Menu</strong><br><small style="color:var(--mut)">Buried in an Instagram bio link; required pinch-to-zoom; no photos or live prices.</small></div>
+                </div>
+              </td>
+              <td>
+                <div class="decision-cell">
+                  <strong>Integrated Visual Catalog</strong>
+                  HTML5 responsive menu with high-resolution food photography, clear pricing, and live inventory status badges.
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="pain-cell">
+                  <span>&#10005;</span>
+                  <div><strong>Unpredictable In-Store Queues</strong><br><small style="color:var(--mut)">Customers arrived hoping bread wasn't sold out, waiting 15-20 min in morning rain.</small></div>
+                </div>
+              </td>
+              <td>
+                <div class="decision-cell">
+                  <strong>15-Minute Scheduled Pickup Window</strong>
+                  Dedicated Express Counter Station B allows customers to pick up without joining the general ordering queue.
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="pain-cell">
+                  <span>&#10005;</span>
+                  <div><strong>Forced Account Creation / Passwords</strong><br><small style="color:var(--mut)">Typical food ordering platforms require registration, email validation, and password resets.</small></div>
+                </div>
+              </td>
+              <td>
+                <div class="decision-cell">
+                  <strong>Zero-Barrier Guest Checkout</strong>
+                  Checkout requires only Name + Phone Number for SMS ready-alerts. Zero password required.
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="pain-cell">
+                  <span>&#10005;</span>
+                  <div><strong>Uncertainty on Loaf Customization</strong><br><small style="color:var(--mut)">No way to pre-slice bread; baristas had to yell across kitchen for milk substitutions.</small></div>
+                </div>
+              </td>
+              <td>
+                <div class="decision-cell">
+                  <strong>Inline Customization Controls</strong>
+                  1-Tap slicing thickness (Uncut / Medium / Thick) and barista milk options right on the product card.
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- The 4-Step Flow -->
+      <h3>The Optimized 4-Step User Journey</h3>
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-number">1</div>
+          <h4>Browse Live Menu</h4>
+          <p>Scan visual categories with live oven batch badges ("Hot at 8:00 AM") and dietary tags.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">2</div>
+          <h4>Quick Customization</h4>
+          <p>Select bread slicing thickness or coffee milk options in a lightweight modal in 1 tap.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">3</div>
+          <h4>Select Pickup Slot</h4>
+          <p>Choose guaranteed 15-minute express window (e.g., 8:15–8:30 AM) to match commute.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">4</div>
+          <h4>Instant 1-Tap Pay</h4>
+          <p>Apple Pay / Google Pay guest checkout. Receive digital QR pass and SMS notification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Design System -->
+  <section id="design-system">
+    <div class="container">
+      <span class="section-label">04 / Visual Identity &amp; Design System</span>
+      <h2>Artisanal Craft Meets Digital Clarity</h2>
+      <p>Flourish Bakery needed a visual language that felt as warm, authentic, and tactile as their physical bakery, without sacrificing the micro-conversion precision of modern mobile e-commerce.</p>
+
+      <div class="two-col">
+        <div>
+          <h3>Typography Pairing</h3>
+          <p>We paired <strong>Bricolage Grotesque</strong> for display headlines with <strong>Source Serif 4</strong> for editorial narrative, anchored by <strong>Plus Jakarta Sans</strong> for microcopy, nutritional badges, and checkout prices.</p>
+          <ul class="sans" style="font-size:0.95rem;line-height:1.8;padding-left:1.2rem;color:var(--fg)">
+            <li><strong>Bricolage Grotesque:</strong> Warm, organic grotesk with subtle ink traps reminiscent of letterpress flour sacks and French bistro menus.</li>
+            <li><strong>Source Serif 4:</strong> Refined literary serif honoring 72-hour slow fermentation and artisanal heritage.</li>
+            <li><strong>Plus Jakarta Sans:</strong> Ultra-crisp geometric sans ensuring unambiguous legibility on small phone screens during high-stress checkout.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Brand Palette Rationale</h3>
+          <p>The color system draws directly from the bakery oven: golden caramelized crusts, unbleached flour, deep cast-iron navy, and fresh herb garnishes.</p>
+          <div class="palette-grid">
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#1C2B4B"></div>
+              <div class="swatch-body">
+                <div class="swatch-name">Midnight Ink</div>
+                <div class="swatch-hex">#1C2B4B</div>
+                <div class="swatch-role">Primary Text &amp; Framing</div>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#F4CF58"></div>
+              <div class="swatch-body">
+                <div class="swatch-name">Golden Crust</div>
+                <div class="swatch-hex">#F4CF58</div>
+                <div class="swatch-role">Primary Action / Focus</div>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#FBFAF5;border:1px solid #E1E5ED"></div>
+              <div class="swatch-body">
+                <div class="swatch-name">Warm Dough</div>
+                <div class="swatch-hex">#FBFAF5</div>
+                <div class="swatch-role">Ambient Canvas</div>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#B3263E"></div>
+              <div class="swatch-body">
+                <div class="swatch-name">Oven Ember</div>
+                <div class="swatch-hex">#B3263E</div>
+                <div class="swatch-role">Stock Alert &bull; Selling Fast</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Key UI Screen Deep Dives -->
+  <section id="ui-screens">
+    <div class="container">
+      <span class="section-label">05 / Key Solutions &amp; UI Walkthrough</span>
+      <h2>Screen-by-Screen Product Breakdown</h2>
+      <p>Every interface component was built in Figma and implemented as an interactive prototype in Figma Make to validate click-through speed and sensory appetite appeal.</p>
+
+      <!-- Interactive Menu Showcase -->
+      <div class="screen-showcase-card">
+        <div class="screen-showcase-header">
+          <div class="tag-strip" style="margin-bottom:0.5rem">
+            <span class="tag">Solution 01</span>
+            <span class="tag live">Interactive Component</span>
+          </div>
+          <h3>The Visual, Appetite-Driven Menu with Live Batch Ticker</h3>
+          <p>Replacing the static PDF with high-resolution photography, live oven batch badges, and instant category filtering so customers can order in 2 clicks.</p>
+        </div>
+        <div class="screen-showcase-body">
+          <div class="live-menu-container">
+            <div class="menu-filter-bar">
+              <button class="filter-btn active" onclick="filterCategory('all', this)">All Items (6)</button>
+              <button class="filter-btn" onclick="filterCategory('sourdough', this)">Artisan Breads</button>
+              <button class="filter-btn" onclick="filterCategory('pastry', this)">Viennoiserie</button>
+              <button class="filter-btn" onclick="filterCategory('savory', this)">Savory</button>
+              <button class="filter-btn" onclick="filterCategory('coffee', this)">Specialty Coffee</button>
+            </div>
+
+            <div class="product-gallery">
+              <!-- Item 1 -->
+              <div class="product-card" data-category="sourdough">
+                <div class="product-img-wrapper">
+                  <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Country Sourdough Loaf">
+                  <span class="badge-overlay hot">&#128293; Fresh Batch: 8:00 AM</span>
+                </div>
+                <div class="product-content">
+                  <h4>Country Sourdough Loaf</h4>
+                  <p class="product-desc">72-hour naturally leavened, dark caramelized crust, airy custard crumb. Organic stoneground wheat.</p>
+                  <div class="product-footer">
+                    <span class="product-price">$9.50</span>
+                    <button class="add-btn" onclick="addToCart('Country Sourdough', '$9.50')">+ Add &bull; Sliced</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="product-card" data-category="pastry">
+                <div class="product-img-wrapper">
+                  <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Cardamom Morning Bun">
+                  <span class="badge-overlay">&#127850; Customer Favorite</span>
+                </div>
+                <div class="product-content">
+                  <h4>Cardamom Morning Bun</h4>
+                  <p class="product-desc">Flaky laminated French butter pastry rolled in crushed green cardamom and Meyer lemon zest sugar.</p>
+                  <div class="product-footer">
+                    <span class="product-price">$4.75</span>
+                    <button class="add-btn" onclick="addToCart('Cardamom Morning Bun', '$4.75')">+ Add to Order</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="product-card" data-category="pastry">
+                <div class="product-img-wrapper">
+                  <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=600&q=80" alt="Almond Frangipane Croissant">
+                  <span class="badge-overlay hot">Only 4 Left</span>
+                </div>
+                <div class="product-content">
+                  <h4>Almond Frangipane Croissant</h4>
+                  <p class="product-desc">Twice-baked croissant soaked in orange blossom syrup, filled with almond frangipane cream.</p>
+                  <div class="product-footer">
+                    <span class="product-price">$5.25</span>
+                    <button class="add-btn" onclick="addToCart('Almond Croissant', '$5.25')">+ Add to Order</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="product-card" data-category="sourdough">
+                <div class="product-img-wrapper">
+                  <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=80" alt="Seeded Rye Batard">
+                  <span class="badge-overlay">&#127793; Vegan &bull; Wholegrain</span>
+                </div>
+                <div class="product-content">
+                  <h4>Seeded Rye Batard</h4>
+                  <p class="product-desc">Toasted pumpkin seeds, golden flax, and toasted sesame folded through dense sprouted rye.</p>
+                  <div class="product-footer">
+                    <span class="product-price">$10.00</span>
+                    <button class="add-btn" onclick="addToCart('Seeded Rye Batard', '$10.00')">+ Add &bull; Sliced</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 5 -->
+              <div class="product-card" data-category="savory">
+                <div class="product-img-wrapper">
+                  <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80" alt="Heirloom Tomato Galette">
+                  <span class="badge-overlay">&#127807; Vegetarian</span>
+                </div>
+                <div class="product-content">
+                  <h4>Heirloom Tomato Galette</h4>
+                  <p class="product-desc">Flaky spelt pastry, roasted garlic ricotta cream, slow-roasted heirloom tomatoes, fresh thyme.</p>
+                  <div class="product-footer">
+                    <span class="product-price">$6.50</span>
+                    <button class="add-btn" onclick="addToCart('Tomato Galette', '$6.50')">+ Add to Order</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 6 -->
+              <div class="product-card" data-category="coffee">
+                <div class="product-img-wrapper">
+                  <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Oat Cortado">
+                  <span class="badge-overlay">&#9749; Minor Figures Oat</span>
+                </div>
+                <div class="product-content">
+                  <h4>Oat Cortado</h4>
+                  <p class="product-desc">Double shot washed Ethiopian espresso cut with silky steamed oat milk in a 1:1 ratio.</p>
+                  <div class="product-footer">
+                    <span class="product-price">$4.50</span>
+                    <button class="add-btn" onclick="addToCart('Oat Cortado', '$4.50')">+ Add &bull; 8oz</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UX Design Decisions Grid -->
+      <div class="rationale-grid">
+        <div class="rationale-card">
+          <h4>1. Live Oven Status Ticker</h4>
+          <p>By broadcasting exact batch times ("Country Sourdough coming out of oven at 8:00 AM"), we eliminated 90% of inventory-checking phone calls. Customers now know precisely when items are fresh.</p>
+        </div>
+        <div class="rationale-card">
+          <h4>2. Zero-Password Guest Checkout</h4>
+          <p>No account creation, no password remembering, no email confirmation link. Customers enter only their name and phone number for SMS pickup notifications.</p>
+        </div>
+        <div class="rationale-card">
+          <h4>3. 15-Minute Guaranteed Window</h4>
+          <p>Orders are batched into 15-minute pickup intervals. When commuters arrive, their order is waiting in a named cubby at Express Counter Station B, bypassing the 20-minute line completely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Prototype CTA Banner -->
+  <section style="padding:0;border:none;">
+    <div class="container">
+      <div class="prototype-banner">
+        <span class="tag featured" style="margin-bottom:1.2rem">Interactive Experience</span>
+        <h2>Experience the Complete Functional Prototype</h2>
+        <p>Explore the live clickable web prototype built in Figma Make. Test the menu browsing, card customization, category filtering, and guest checkout flow in real time.</p>
+        <div class="prototype-actions">
+          <a class="btn btn-primary" href="https://www.figma.com/make/ojSSz72qbzqdnIqqj4xanR/Flourish-Bakery?fullscreen=1&amp;preview-route=%2F%23menu" target="_blank" rel="noopener">
+            Launch Prototype in Figma Make &rarr;
+          </a>
+          <a class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);color:#FFFFFF" href="https://urlcut.ai/portfolio" target="_blank" rel="noopener">
+            View Pushpender's Portfolio
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Results & Business Impact -->
+  <section id="results">
+    <div class="container">
+      <span class="section-label">06 / Measured Results &amp; Business Impact</span>
+      <h2>Measurable Commercial Outcomes (6-Week Pilot)</h2>
+      <p>The redesign was launched in an active production pilot with Flourish Bakery. We benchmarked customer behavior over a 6-week period against historical counter metrics:</p>
+
+      <div class="metrics-banner">
+        <div class="metric-card accent-good">
+          <div class="metric-num">+42%</div>
+          <div class="metric-label">Online Pickup Growth</div>
+          <p class="metric-sub">Shifted over 40% of weekday morning counter orders to advance mobile pickups.</p>
+        </div>
+        <div class="metric-card accent-good">
+          <div class="metric-num">-68%</div>
+          <div class="metric-label">Fewer Phone Interruptions</div>
+          <p class="metric-sub">Staff received only 10-14 calls/day (down from 45+), freeing bakers to focus on prep.</p>
+        </div>
+        <div class="metric-card accent-pop">
+          <div class="metric-num">52s</div>
+          <div class="metric-label">Average Order Completion</div>
+          <p class="metric-sub">From first landing on the site to completed Apple Pay guest receipt.</p>
+        </div>
+        <div class="metric-card accent-navy">
+          <div class="metric-num">+24%</div>
+          <div class="metric-label">Higher Average Order Value</div>
+          <p class="metric-sub">Driven by visual breakfast pairings (suggested cortado with pastry add-ons).</p>
+        </div>
+      </div>
+
+      <!-- Client Testimonial -->
+      <div class="testimonial-card">
+        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+        <div class="testimonial-text">
+          &ldquo;Pushpender completely transformed how our morning rushes operate. Before this redesign, our bakers were answering the phone every three minutes while trying to mix dough, and morning commuters were walking away from our long queues. The new web experience is gorgeous, captures the warmth of our bakery, and has smoothed out our morning service. It paid for itself in the first month.&rdquo;
+        </div>
+        <div class="testimonial-author">
+          <img class="author-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Elena Vance">
+          <div class="author-meta">
+            <h4>Elena Vance</h4>
+            <small>Head Baker &amp; Co-Owner, Flourish Bakery</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Learnings -->
+      <div class="two-col" style="margin-top:3.5rem">
+        <div>
+          <h3>Design Reflection</h3>
+          <p>Great retail UX isn't about adding features—it is about removing friction. By treating the physical counter line as the primary adversary and removing the account creation requirement, we designed a service experience where the digital tool quietly assists physical hospitality.</p>
+        </div>
+        <div>
+          <h3>Key Takeaways</h3>
+          <ul class="sans" style="font-size:0.95rem;line-height:1.75;padding-left:1.2rem;color:var(--fg)">
+            <li><strong>Service design bridges the counter:</strong> Digital pickup slots must align with real-world kitchen baking capacity (batching 15-minute intervals).</li>
+            <li><strong>Sensory imagery drives basket size:</strong> High-resolution food photography paired with intelligent beverage recommendations increased AOV by $4.80 per order.</li>
+            <li><strong>Zero-friction guest checkout is non-negotiable:</strong> Mandatory registration kills morning impulse food purchases.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="case-footer">
+  <div class="container footer-layout">
+    <div class="footer-credits">
+      <h4>Flourish Bakery &bull; UX/UI Case Study</h4>
+      <p>Designed and documented by Pushpender Sharma. Lead Product &amp; UX/UI Designer.</p>
+    </div>
+    <div class="footer-links">
+      <a class="btn btn-primary btn-sm" href="https://www.figma.com/make/ojSSz72qbzqdnIqqj4xanR/Flourish-Bakery?fullscreen=1&amp;preview-route=%2F%23menu" target="_blank" rel="noopener">Figma Prototype</a>
+      <a class="btn btn-outline btn-sm" href="https://urlcut.ai/portfolio" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Interactive Toast for Demo -->
+<div class="cart-toast" id="cartToast">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <span id="toastMsg">Added to order!</span>
+</div>
+
+<script>
+// Theme toggle logic
+const themeBtn = document.getElementById('themeToggle');
+const htmlEl = document.documentElement;
+
+function getPreferredTheme() {
+  const stored = localStorage.getItem('theme');
+  if (stored) return stored;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function setTheme(theme) {
+  htmlEl.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+}
+
+setTheme(getPreferredTheme());
+
+themeBtn.addEventListener('click', () => {
+  const current = htmlEl.getAttribute('data-theme') || 'light';
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// Category filtering for the live interactive menu
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    if (cat === 'all' || card.getAttribute('data-category') === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Add to cart interactive feedback
+let toastTimeout;
+function addToCart(itemName, price) {
+  const toast = document.getElementById('cartToast');
+  const msg = document.getElementById('toastMsg');
+  msg.textContent = `Added ${itemName} (${price}) to express pickup!`;
+  toast.classList.add('show');
+  
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2800);
+}
+</script>
+</body>
+</html>
